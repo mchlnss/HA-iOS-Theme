@@ -37,6 +37,10 @@ def fname_to_local_path(background: Path) -> str:
     return f"/local/ios-themes/{background.name}"
 
 
+# Apple "material": blurred, saturated backdrop behind translucent surfaces
+GLASS = "blur(24px) saturate(180%)"
+GLASS_DIALOG = "blur(40px) saturate(180%)"
+
 BACKGROUND_COLORS = {
     # Suggested by @okets in issue #42
     "blue-red": "rgba(30, 2, 61, 0.4)",
@@ -60,14 +64,29 @@ for background in sorted(Path("themes").glob("homekit-bg-*.jpg")):
     else:
         app_header_background_color = average_color(background)
     for which in ["light", "dark"]:
-        for standard in [False, True]:
+        # "standard": remote background, glass material, yellow active icons
+        # "alternative": local background, glass material, plain active icons
+        # "lite": remote background, no blur (for weak display hardware)
+        for variant in ["alternative", "standard", "lite"]:
             settings = {k: parse(v[which]) for k, v in all_settings.items()}
+            settings["card_backdrop_filter"] = GLASS
+            settings["dialog_backdrop_filter"] = GLASS_DIALOG
 
-            if standard:
-                settings["state_icon_active_color"] = "rgba(255, 214, 10, 1)"
-                suffix = ""
+            if variant == "lite":
+                settings["card_backdrop_filter"] = "none"
+                settings["dialog_backdrop_filter"] = "none"
+                settings["ha_card_background"] = settings["ha_card_background_lite"]
+                settings["dialog_background"] = settings["dialog_background_lite"]
             else:
-                suffix = "-alternative"
+                settings["dialog_background"] = settings[
+                    "paper_dialog_background_color"
+                ]
+
+            if variant != "alternative":
+                settings["state_icon_active_color"] = settings["state_active_yellow"]
+            suffix = {"alternative": "-alternative", "standard": "", "lite": "-lite"}[
+                variant
+            ]
 
             with open("template.jinja2") as f:
                 template = jinja2.Template("".join(f.readlines()))
@@ -76,9 +95,9 @@ for background in sorted(Path("themes").glob("homekit-bg-*.jpg")):
                 **settings,
                 which=which,
                 app_header_background_color=app_header_background_color,
-                background=fname_to_url(background)
-                if standard
-                else fname_to_local_path(background),
+                background=fname_to_local_path(background)
+                if variant == "alternative"
+                else fname_to_url(background),
                 color=color,
                 suffix=suffix,
             )

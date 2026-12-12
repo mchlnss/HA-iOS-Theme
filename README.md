@@ -9,7 +9,7 @@
 
 A generalized version of [*iOS Dark Mode Theme*](https://github.com/basnijholt/lovelace-ios-dark-mode-theme)!
 This includes both **Dark and Light Mode** and 7 different HomeKit backgrounds.
-Installing this theme adds 28 different themes:
+Installing this theme adds 42 different themes:
 - `ios-light-mode-dark-green`
 - `ios-dark-mode-dark-green`
 - `ios-light-mode-light-blue`
@@ -24,7 +24,46 @@ Installing this theme adds 28 different themes:
 - `ios-dark-mode-red`
 - `ios-light-mode-dark-blue`
 - `ios-dark-mode-dark-blue`
-- `...` and versions with the `-alternative` suffix
+- `...` and versions with the `-alternative` and `-lite` suffix
+
+---
+
+## **🍎 Apple design (Human Interface Guidelines)**
+
+The themes follow Apple's Human Interface Guidelines as far as a Home Assistant theme (which can only set CSS variables) allows:
+
+- **Colors:** exact UIKit dynamic system colors (`systemOrange`, `systemBlue`, `systemGreen`, `systemYellow`) and the label hierarchy `label` / `secondaryLabel` / `tertiaryLabel` for primary, secondary and disabled text.
+- **Typography:** SF Pro (via `-apple-system`) on iPhone, iPad and Mac, semibold headings, no tracked capitals. Other platforms keep Roboto, because SF Pro may not be redistributed.
+- **Material:** cards and dialogs are translucent glass (`backdrop-filter: blur() saturate()`) with a light hairline edge, 22 px corner radius. No `card-mod` needed.
+- **Controls:** `UISwitch`-style colors (green track, white knob, translucent gray off-state) and `systemBlue` sliders.
+- **State colors:** active lights and switches are `systemYellow`; use the `-alternative` variants for neutral icons.
+
+What a theme **cannot** do: change the shape or size of controls (e.g. pill-shaped tile sliders), add press animations or restructure cards. Those need `card-mod` or dashboard configuration.
+
+### Optional: card-mod (stage 2)
+
+If [card-mod](https://github.com/thomasloven/lovelace-card-mod) is installed, the themes additionally apply (no per-card configuration needed):
+
+- **Tile cards:** active tiles become light surfaces with dark text, tile feature sliders and buttons are 44 px pills, tiles shrink slightly while pressed.
+- **Button cards:** the same press feedback.
+- **Entities cards:** large bold title and an inset grouped list (no gaps, hairline separators).
+- **All cards:** spring transitions, `corner-shape: squircle` in browsers that support it. Everything is switched off under "reduce motion".
+
+Without card-mod nothing breaks, these entries are simply ignored. The rules rely on the card DOM of Home Assistant 2026.1 (`ha-card.active`, `hui-card-features`, `#states`) and may need a touch-up after larger frontend changes.
+
+### Dashboard template (stage 3)
+
+[`examples/dashboard.yaml`](examples/dashboard.yaml) is a ready-to-paste dashboard in the style of the Apple Home app: sections view, large heading cards with sensor badges, tile cards with brightness, position and temperature sliders, scene tiles and a grouped list for modes. Replace the placeholder entity IDs with your own. It uses only built-in cards; card-mod adds the finishing touches described above.
+
+### Variants
+
+| Suffix | Background | Material | Use for |
+| --- | --- | --- | --- |
+| *(none)* | remote (jsDelivr) | glass (blur) | phones, tablets, desktops |
+| `-alternative` | local `/local/ios-themes/` | glass (blur), neutral active icons | offline setups |
+| `-lite` | remote (jsDelivr) | **no blur**, more opaque cards | weak displays such as a Raspberry Pi kiosk or old tablets |
+
+The blur is the only part that costs rendering performance, and only on the device that *displays* the dashboard; the Home Assistant server itself is not affected. On a weak display, pick a `-lite` theme.
 
 ---
 
@@ -197,5 +236,5 @@ Then add `input_select.theme`, `input_boolean.theme_alternative`, and `input_boo
 
 ## How does the code work
 
-All the **28(!)** themes in [`themes/`](themes/) are **automatically generated** using [`create-themes.py`](create-themes.py) and the information in [`settings-light-dark.yaml`](settings-light-dark.yaml) is passed into [`template.jinja2`](template.jinja2).
+All the **42(!)** themes in [`themes/`](themes/) are **automatically generated** using [`create-themes.py`](create-themes.py) and the information in [`settings-light-dark.yaml`](settings-light-dark.yaml) is passed into [`template.jinja2`](template.jinja2).
 The resulting file is [`themes/ios-themes.yaml`](themes/ios-themes.yaml) which contains all variants (different backgrounds and dark/light mode).
