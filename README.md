@@ -51,6 +51,10 @@ If [card-mod](https://github.com/thomasloven/lovelace-card-mod) is installed, th
 
 Without card-mod nothing breaks, these entries are simply ignored. The rules rely on the card DOM of Home Assistant 2026.1 (`ha-card.active`, `hui-card-features`, `#states`) and may need a touch-up after larger frontend changes.
 
+### Dashboard template (stage 3)
+
+[`examples/dashboard.yaml`](examples/dashboard.yaml) is a ready-to-paste dashboard in the style of the Apple Home app: sections view, large heading cards with sensor badges, tile cards with brightness, position and temperature sliders, scene tiles and a grouped list for modes. Replace the placeholder entity IDs with your own. It uses only built-in cards; card-mod adds the finishing touches described above.
+
 ### Variants
 
 | Suffix | Background | Material | Use for |

@@ -1,0 +1,96 @@
+---
+# Example dashboard in the style of the Apple Home app, for the iOS Themes.
+# Paste it into the dashboard's raw configuration editor (⋮ → Edit dashboard → ⋮ → Raw configuration editor).
+#
+# All entity IDs are placeholders: replace them with your own.
+# Features and heading badges work without card-mod. The pressed state, the pill-shaped
+# features and the light active tiles need card-mod (see README, "Optional: card-mod").
+title: Home
+views:
+  - title: Home
+    path: home
+    type: sections
+    max_columns: 3
+    background: var(--background-image)
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Living room
+            heading_style: title
+            badges:
+              - type: entity
+                entity: sensor.living_room_temperature
+              - type: entity
+                entity: sensor.living_room_humidity
+          - type: tile
+            entity: light.living_room_ceiling
+            name: Ceiling light
+            features:
+              - type: light-brightness
+            features_position: bottom
+          - type: tile
+            entity: light.living_room_floor_lamp
+            name: Floor lamp
+            features:
+              - type: light-brightness
+          - type: tile
+            entity: cover.living_room_blinds
+            name: Blinds
+            features:
+              - type: cover-position
+          - type: tile
+            entity: climate.living_room
+            name: Heating
+            features:
+              - type: target-temperature
+      - type: grid
+        cards:
+          - type: heading
+            heading: Scenes
+            heading_style: title
+          - type: tile
+            entity: scene.wake_up
+            name: Wake up
+            icon: mdi:weather-sunset-up
+            tap_action:
+              action: toggle
+          - type: tile
+            entity: scene.good_night
+            name: Good night
+            icon: mdi:weather-night
+            tap_action:
+              action: toggle
+          - type: tile
+            entity: scene.arrive_home
+            name: Arrive home
+            icon: mdi:home-import-outline
+            tap_action:
+              action: toggle
+          - type: tile
+            entity: scene.leave_home
+            name: Leave home
+            icon: mdi:home-export-outline
+            tap_action:
+              action: toggle
+      - type: grid
+        cards:
+          - type: heading
+            heading: Modes
+            heading_style: title
+          - type: entities
+            entities:
+              - entity: input_boolean.vacation_mode
+                name: Vacation mode
+                icon: mdi:airplane
+              - entity: input_boolean.guest_mode
+                name: Guest mode
+                icon: mdi:account-multiple-outline
+              - entity: input_boolean.sleep_mode
+                name: Sleep mode
+                icon: mdi:bed-outline
+          - type: tile
+            entity: lock.front_door
+            name: Front door
+            features:
+              - type: lock-commands
