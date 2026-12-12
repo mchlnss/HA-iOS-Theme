@@ -123,6 +123,59 @@ ios-light-mode-blue-red-alternative:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-blue-red-alternative
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - blue-red
@@ -247,6 +300,59 @@ ios-light-mode-blue-red:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-blue-red
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - blue-red
@@ -371,6 +477,59 @@ ios-light-mode-blue-red-lite:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-blue-red-lite
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - blue-red
@@ -495,6 +654,59 @@ ios-dark-mode-blue-red-alternative:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-blue-red-alternative
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - blue-red
@@ -619,6 +831,59 @@ ios-dark-mode-blue-red:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-blue-red
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - blue-red
@@ -743,6 +1008,59 @@ ios-dark-mode-blue-red-lite:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-blue-red-lite
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - dark-blue
@@ -867,6 +1185,59 @@ ios-light-mode-dark-blue-alternative:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-dark-blue-alternative
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - dark-blue
@@ -991,6 +1362,59 @@ ios-light-mode-dark-blue:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-dark-blue
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - dark-blue
@@ -1115,6 +1539,59 @@ ios-light-mode-dark-blue-lite:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-dark-blue-lite
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - dark-blue
@@ -1239,6 +1716,59 @@ ios-dark-mode-dark-blue-alternative:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-dark-blue-alternative
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - dark-blue
@@ -1363,6 +1893,59 @@ ios-dark-mode-dark-blue:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-dark-blue
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - dark-blue
@@ -1487,6 +2070,59 @@ ios-dark-mode-dark-blue-lite:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-dark-blue-lite
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - dark-green
@@ -1611,6 +2247,59 @@ ios-light-mode-dark-green-alternative:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-dark-green-alternative
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - dark-green
@@ -1735,6 +2424,59 @@ ios-light-mode-dark-green:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-dark-green
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - dark-green
@@ -1859,6 +2601,59 @@ ios-light-mode-dark-green-lite:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-dark-green-lite
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - dark-green
@@ -1983,6 +2778,59 @@ ios-dark-mode-dark-green-alternative:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-dark-green-alternative
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - dark-green
@@ -2107,6 +2955,59 @@ ios-dark-mode-dark-green:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-dark-green
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - dark-green
@@ -2231,6 +3132,59 @@ ios-dark-mode-dark-green-lite:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-dark-green-lite
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - light-blue
@@ -2355,6 +3309,59 @@ ios-light-mode-light-blue-alternative:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-light-blue-alternative
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - light-blue
@@ -2479,6 +3486,59 @@ ios-light-mode-light-blue:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-light-blue
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - light-blue
@@ -2603,6 +3663,59 @@ ios-light-mode-light-blue-lite:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-light-blue-lite
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - light-blue
@@ -2727,6 +3840,59 @@ ios-dark-mode-light-blue-alternative:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-light-blue-alternative
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - light-blue
@@ -2851,6 +4017,59 @@ ios-dark-mode-light-blue:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-light-blue
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - light-blue
@@ -2975,6 +4194,59 @@ ios-dark-mode-light-blue-lite:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-light-blue-lite
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - light-green
@@ -3099,6 +4371,59 @@ ios-light-mode-light-green-alternative:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-light-green-alternative
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - light-green
@@ -3223,6 +4548,59 @@ ios-light-mode-light-green:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-light-green
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - light-green
@@ -3347,6 +4725,59 @@ ios-light-mode-light-green-lite:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-light-green-lite
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - light-green
@@ -3471,6 +4902,59 @@ ios-dark-mode-light-green-alternative:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-light-green-alternative
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - light-green
@@ -3595,6 +5079,59 @@ ios-dark-mode-light-green:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-light-green
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - light-green
@@ -3719,6 +5256,59 @@ ios-dark-mode-light-green-lite:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-light-green-lite
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - orange
@@ -3843,6 +5433,59 @@ ios-light-mode-orange-alternative:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-orange-alternative
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - orange
@@ -3967,6 +5610,59 @@ ios-light-mode-orange:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-orange
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - orange
@@ -4091,6 +5787,59 @@ ios-light-mode-orange-lite:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-orange-lite
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - orange
@@ -4215,6 +5964,59 @@ ios-dark-mode-orange-alternative:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-orange-alternative
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - orange
@@ -4339,6 +6141,59 @@ ios-dark-mode-orange:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-orange
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - orange
@@ -4463,6 +6318,59 @@ ios-dark-mode-orange-lite:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-orange-lite
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - red
@@ -4587,6 +6495,59 @@ ios-light-mode-red-alternative:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-red-alternative
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - red
@@ -4711,6 +6672,59 @@ ios-light-mode-red:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-red
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Light Mode Theme - red
@@ -4835,6 +6849,59 @@ ios-light-mode-red-lite:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-light-mode-red-lite
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - red
@@ -4959,6 +7026,59 @@ ios-dark-mode-red-alternative:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-red-alternative
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - red
@@ -5083,6 +7203,59 @@ ios-dark-mode-red:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-red
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }
 
 #
 # iOS Dark Mode Theme - red
@@ -5207,3 +7380,56 @@ ios-dark-mode-red-lite:
   ha-color-primary-80: "#ffe099"
   ha-color-primary-90: "#fff0cc"
   ha-color-primary-95: "#fff8e6"
+  # Stage 2: needs card-mod (https://github.com/thomasloven/lovelace-card-mod); without it these two entries do nothing.
+  # card-mod-theme must equal the theme name; the CSS is injected into every card (tile, button, entities).
+  card-mod-theme: ios-dark-mode-red-lite
+  card-mod-card: |
+    ha-card {
+      transition: transform .35s cubic-bezier(.2, .9, .3, 1.25), background-color .3s, color .3s;
+    }
+    :host(.type-tile) hui-card-features {
+      --feature-height: 44px;
+      --feature-border-radius: 22px;
+    }
+    :host(.type-tile) ha-card.active {
+      background: rgba(255, 255, 255, .94);
+    }
+    :host(.type-tile) ha-card.active ha-tile-info {
+      --tile-info-primary-color: #000;
+      --tile-info-secondary-color: rgba(60, 60, 67, .6);
+    }
+    :host(.type-tile) ha-card:has(ha-tile-container:active),
+    :host(.type-button) ha-card:active {
+      transform: scale(.97);
+    }
+    :host(.type-entities) .card-header {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    :host(.type-entities) #states {
+      gap: 0;
+    }
+    :host(.type-entities) #states > div {
+      padding-block: 4px;
+    }
+    :host(.type-entities) #states > div + div::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 56px;
+      right: 0;
+      height: .5px;
+      background: var(--divider-color);
+    }
+    @supports (corner-shape: squircle) {
+      ha-card {
+        corner-shape: squircle;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      ha-card {
+        transition: none;
+        transform: none !important;
+      }
+    }

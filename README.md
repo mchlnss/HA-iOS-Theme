@@ -40,6 +40,17 @@ The themes follow Apple's Human Interface Guidelines as far as a Home Assistant 
 
 What a theme **cannot** do: change the shape or size of controls (e.g. pill-shaped tile sliders), add press animations or restructure cards. Those need `card-mod` or dashboard configuration.
 
+### Optional: card-mod (stage 2)
+
+If [card-mod](https://github.com/thomasloven/lovelace-card-mod) is installed, the themes additionally apply (no per-card configuration needed):
+
+- **Tile cards:** active tiles become light surfaces with dark text, tile feature sliders and buttons are 44 px pills, tiles shrink slightly while pressed.
+- **Button cards:** the same press feedback.
+- **Entities cards:** large bold title and an inset grouped list (no gaps, hairline separators).
+- **All cards:** spring transitions, `corner-shape: squircle` in browsers that support it. Everything is switched off under "reduce motion".
+
+Without card-mod nothing breaks, these entries are simply ignored. The rules rely on the card DOM of Home Assistant 2026.1 (`ha-card.active`, `hui-card-features`, `#states`) and may need a touch-up after larger frontend changes.
+
 ### Variants
 
 | Suffix | Background | Material | Use for |
