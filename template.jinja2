@@ -12,12 +12,16 @@ ios-{{ which }}-mode-{{ color }}{{ suffix }}:
   primary-background-color: {{ primary_background_color }}  # systemGray5 {{ which }} mode
   secondary-background-color: {{ secondary_background_color }}
   divider-color: {{ divider_color }}  # from Apple systemGray {{ which }} mode
-  accent-color: rgba(255, 159, 9, 1)
-  # Text
+  accent-color: {{ primary_color }}  # systemOrange {{ which }} mode
+  # Typography (Apple system font on iOS/iPadOS/macOS, Roboto elsewhere)
+  ha-font-family-body: '-apple-system, BlinkMacSystemFont, "SF Pro Text", Roboto, Noto, sans-serif'
+  ha-font-family-heading: '-apple-system, BlinkMacSystemFont, "SF Pro Display", Roboto, Noto, sans-serif'
+  ha-font-weight-heading: 600
+  # Text (Apple label hierarchy: label, secondaryLabel, tertiaryLabel)
   primary-text-color: {{ primary_text_color }}
   secondary-text-color: {{ secondary_text_color }}
   text-primary-color: "#FFF"
-  disabled-text-color: "#555"  # XXX: https://github.com/basnijholt/lovelace-ios-dark-mode-theme/issues/2
+  disabled-text-color: {{ tertiary_text_color }}  # tertiaryLabel; see https://github.com/basnijholt/lovelace-ios-dark-mode-theme/issues/2
   text-dark-color: "#FFF"
   # Sidebar Menu
   sidebar-background-color: var(--primary-background-color)
@@ -28,10 +32,15 @@ ios-{{ which }}-mode-{{ color }}{{ suffix }}:
   sidebar-selected-text-color: var(--sidebar-selected-icon-color)
   # States and Badges
   state-icon-color: {{ state_icon_color }}
-  state-icon-active-color: {{ state_icon_active_color }}  # or make light icons yellow when active: rgba(255, 214, 10, 1)
+  state-icon-active-color: {{ state_icon_active_color }}  # legacy name, still read by some custom cards
+  state-active-color: {{ state_icon_active_color }}  # read by current HA frontend (systemYellow, or plain in -alternative)
+  state-light-active-color: {{ state_icon_active_color }}
+  state-switch-active-color: {{ state_icon_active_color }}
   state-icon-unavailable-color: var(--disabled-text-color)
   paper-item-icon-active-color: {{ state_icon_active_color }}  # see https://github.com/basnijholt/lovelace-ios-dark-mode-theme/issues/30
   # Sliders
+  slider-color: {{ paper_slider_active_color }}  # ha-slider (HA frontend), systemBlue {{ which }} mode
+  slider-track-color: {{ fill_color }}  # systemFill
   paper-slider-knob-color: "#FFFFFF"
   paper-slider-knob-start-color: var(--paper-slider-knob-color)
   paper-slider-pin-color: var(--paper-slider-knob-color)
@@ -47,8 +56,10 @@ ios-{{ which }}-mode-{{ color }}{{ suffix }}:
   # Cards
   card-background-color: var(--secondary-background-color)  # Unused entities table background
   paper-listbox-background-color: var(--primary-background-color)
-  ha-card-border-radius: 20px
-  ha-card-background: {{  ha_card_background }}
+  ha-card-border-radius: 22px
+  ha-card-background: {{ ha_card_background }}
+  ha-card-backdrop-filter: {{ card_backdrop_filter }}  # glass material; "none" in the -lite variant
+  ha-card-box-shadow: {{ ha_card_box_shadow }}  # light edge like Apple materials
   paper-card-background-color: var(--ha-card-background)
   rgb-card-background-color: {{ rgb_card_background }} # see https://github.com/basnijholt/lovelace-ios-themes/issues/60
   ha-card-border-width: 0  # https://github.com/basnijholt/lovelace-ios-dark-mode-theme/issues/82#event-7732695357
@@ -61,11 +72,17 @@ ios-{{ which }}-mode-{{ color }}{{ suffix }}:
   table-row-background-color: var(--primary-background-color)
   table-row-alternative-background-color: var(--secondary-background-color)
   # Switches
-  switch-checked-color: "#30d257"  # XXX: remove when https://github.com/home-assistant/home-assistant-polymer/pull/4203 is in HA
-  switch-checked-track-color: {{ switch_checked_track_color }}  # from Apple systemGreen {{ which }} mode
+  switch-checked-color: {{ switch_checked_track_color }}  # from Apple systemGreen {{ which }} mode
+  switch-checked-track-color: {{ switch_checked_track_color }}
   switch-checked-button-color: "#FFF"
+  switch-unchecked-track-color: {{ fill_color }}  # systemFill, like UISwitch
+  switch-unchecked-button-color: "#FFF"
+  # Dialogs (more-info, sheets)
+  ha-dialog-surface-background: {{ dialog_background }}
+  ha-dialog-surface-backdrop-filter: {{ dialog_backdrop_filter }}
+  ha-dialog-border-radius: 28px
   # Other
-  paper-dialog-background-color: {{ paper_dialog_background_color }}  # e.g., background of more-info
+  paper-dialog-background-color: {{ paper_dialog_background_color }}  # legacy name for dialog background
   paper-item-icon-color: {{ paper_item_icon_color }}  # also should mini-media-player icon white (but doesn't work by itself)
   more-info-header-background: {{ more_info_header_background }}
   lumo-body-text-color: var(--primary-text-color)  # see https://github.com/basnijholt/lovelace-ios-dark-mode-theme/issues/42
@@ -78,7 +95,7 @@ ios-{{ which }}-mode-{{ color }}{{ suffix }}:
   ha-color-form-background-hover: rgba(255, 255, 255, 0.05)
   ha-color-form-background-disabled: rgba(0, 0, 0, 0.1)
   # Custom
-  mcg-title-letter-spacing: .15em
+  mcg-title-letter-spacing: 0  # no tracked capitals in Apple typography
   mini-media-player-base-color: white
   mini-media-player-icon-color: white
   # Added for https://github.com/basnijholt/lovelace-ios-dark-mode-theme/issues/72

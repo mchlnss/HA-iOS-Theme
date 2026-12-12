@@ -1,45 +1,45 @@
 divider_color:
-  dark: rgba(152, 152, 157, 0.3)
-  light: rgba(142, 142, 147, 0.3)
+  dark: rgba(84, 84, 88, 0.65)
+  light: rgba(60, 60, 67, 0.29)
 ha_card_background:
-  dark: rgba(10, 10, 10, 0.4)
-  light: rgba(245, 245, 245, 0.4)
+  dark: rgba(30, 30, 32, 0.5)
+  light: rgba(255, 255, 255, 0.45)
 rgb_card_background:
   dark: rgb(10, 10, 10)
   light: rgb(245, 245, 245)
 label_badge_red:
-  dark: rgba(255, 159, 9, 0.7)
-  light: rgba(255, 149, 9, 0.7)
+  dark: rgba(255, 159, 10, 0.7)
+  light: rgba(255, 149, 0, 0.7)
 light_primary_color:
   dark: '#B6B6C1'
   light: '#2c2c2e'
 more_info_header_background:
-  dark: rgba(25, 25, 25, 0.5)
-  light: rgba(230, 230, 230, 0.5)
+  dark: rgba(44, 44, 46, 0.5)
+  light: rgba(246, 246, 248, 0.5)
 paper_dialog_background_color:
-  dark: rgba(55, 55, 55, 0.8)
-  light: rgba(200, 200, 200, 0.8)
+  dark: rgba(44, 44, 46, 0.78)
+  light: rgba(246, 246, 248, 0.82)
 paper_item_icon_color:
-  dark: white
-  light: '#333333'
+  dark: '#FFFFFF'
+  light: '#000000'
 paper_slider_active_color:
-  dark: '#0984ff'
-  light: '#007aff'
+  dark: '#0A84FF'
+  light: '#007AFF'
 primary_background_color:
   dark: '#2c2c2e'
   light: '#e5e5ea'
 primary_color:
-  dark: '#ff9f09'
-  light: '#ff9409'
+  dark: '#FF9F0A'
+  light: '#FF9500'
 primary_text_color:
-  dark: '#FFF'
-  light: '#464a47'
+  dark: '#FFFFFF'
+  light: '#000000'
 secondary_background_color:
   dark: rgba(25, 25, 25, 0.9)
   light: rgba(255, 255, 255, 0.9)
 secondary_text_color:
-  dark: '#d3d3d3'
-  light: '#000000'
+  dark: rgba(235, 235, 245, 0.6)
+  light: rgba(60, 60, 67, 0.6)
 sidebar_selected_icon_color:
   dark: '#FFF'
   light: '#8e8e93'
@@ -47,14 +47,14 @@ sidebar_text_color:
   dark: '#F1F1F1'
   light: var(--light-primary-color)
 state_icon_color:
-  dark: '#FFF'
-  light: '#333333'
+  dark: '#FFFFFF'
+  light: '#000000'
 state_icon_active_color:
-  dark: '#FFF'
-  light: '#333333'
+  dark: '#FFFFFF'
+  light: '#000000'
 switch_checked_track_color:
-  dark: '#30d158'
-  light: '#34c759'
+  dark: '#30D158'
+  light: '#34C759'
 markdown_code_background_color:
   dark: '#464646'
   light: '#FFFFFF'
@@ -94,3 +94,21 @@ ha_color_primary_90:
 ha_color_primary_95:
   dark: '#fff8e6'
   light: '#fff8e6'
+tertiary_text_color:
+  dark: rgba(235, 235, 245, 0.3)
+  light: rgba(60, 60, 67, 0.3)
+fill_color:
+  dark: rgba(120, 120, 128, 0.36)
+  light: rgba(120, 120, 128, 0.2)
+state_active_yellow:
+  dark: '#FFD60A'
+  light: '#FFCC00'
+ha_card_background_lite:
+  dark: rgba(38, 38, 40, 0.82)
+  light: rgba(255, 255, 255, 0.78)
+ha_card_box_shadow:
+  dark: inset 0 0 0 0.5px rgba(255, 255, 255, 0.18)
+  light: inset 0 0 0 0.5px rgba(255, 255, 255, 0.7)
+dialog_background_lite:
+  dark: rgba(44, 44, 46, 0.97)
+  light: rgba(246, 246, 248, 0.97)

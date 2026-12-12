@@ -9,7 +9,7 @@
 
 A generalized version of [*iOS Dark Mode Theme*](https://github.com/basnijholt/lovelace-ios-dark-mode-theme)!
 This includes both **Dark and Light Mode** and 7 different HomeKit backgrounds.
-Installing this theme adds 28 different themes:
+Installing this theme adds 42 different themes:
 - `ios-light-mode-dark-green`
 - `ios-dark-mode-dark-green`
 - `ios-light-mode-light-blue`
@@ -24,7 +24,31 @@ Installing this theme adds 28 different themes:
 - `ios-dark-mode-red`
 - `ios-light-mode-dark-blue`
 - `ios-dark-mode-dark-blue`
-- `...` and versions with the `-alternative` suffix
+- `...` and versions with the `-alternative` and `-lite` suffix
+
+---
+
+## **🍎 Apple design (Human Interface Guidelines)**
+
+The themes follow Apple's Human Interface Guidelines as far as a Home Assistant theme (which can only set CSS variables) allows:
+
+- **Colors:** exact UIKit dynamic system colors (`systemOrange`, `systemBlue`, `systemGreen`, `systemYellow`) and the label hierarchy `label` / `secondaryLabel` / `tertiaryLabel` for primary, secondary and disabled text.
+- **Typography:** SF Pro (via `-apple-system`) on iPhone, iPad and Mac, semibold headings, no tracked capitals. Other platforms keep Roboto, because SF Pro may not be redistributed.
+- **Material:** cards and dialogs are translucent glass (`backdrop-filter: blur() saturate()`) with a light hairline edge, 22 px corner radius. No `card-mod` needed.
+- **Controls:** `UISwitch`-style colors (green track, white knob, translucent gray off-state) and `systemBlue` sliders.
+- **State colors:** active lights and switches are `systemYellow`; use the `-alternative` variants for neutral icons.
+
+What a theme **cannot** do: change the shape or size of controls (e.g. pill-shaped tile sliders), add press animations or restructure cards. Those need `card-mod` or dashboard configuration.
+
+### Variants
+
+| Suffix | Background | Material | Use for |
+| --- | --- | --- | --- |
+| *(none)* | remote (jsDelivr) | glass (blur) | phones, tablets, desktops |
+| `-alternative` | local `/local/ios-themes/` | glass (blur), neutral active icons | offline setups |
+| `-lite` | remote (jsDelivr) | **no blur**, more opaque cards | weak displays such as a Raspberry Pi kiosk or old tablets |
+
+The blur is the only part that costs rendering performance, and only on the device that *displays* the dashboard; the Home Assistant server itself is not affected. On a weak display, pick a `-lite` theme.
 
 ---
 
@@ -197,5 +221,5 @@ Then add `input_select.theme`, `input_boolean.theme_alternative`, and `input_boo
 
 ## How does the code work
 
-All the **28(!)** themes in [`themes/`](themes/) are **automatically generated** using [`create-themes.py`](create-themes.py) and the information in [`settings-light-dark.yaml`](settings-light-dark.yaml) is passed into [`template.jinja2`](template.jinja2).
+All the **42(!)** themes in [`themes/`](themes/) are **automatically generated** using [`create-themes.py`](create-themes.py) and the information in [`settings-light-dark.yaml`](settings-light-dark.yaml) is passed into [`template.jinja2`](template.jinja2).
 The resulting file is [`themes/ios-themes.yaml`](themes/ios-themes.yaml) which contains all variants (different backgrounds and dark/light mode).
