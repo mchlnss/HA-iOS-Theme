@@ -1,11 +1,13 @@
 # iOS Themes
 
-[![Action Status](https://github.com/basnijholt/lovelace-ios-themes/workflows/yamllint/badge.svg)](https://github.com/basnijholt/lovelace-ios-themes/actions)
-[![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg)](https://github.com/hacs/integration)
+[![Action Status](https://github.com/mchlnss/HA-iOS-Theme/workflows/yamllint/badge.svg)](https://github.com/mchlnss/HA-iOS-Theme/actions)
+[![hacs_badge](https://img.shields.io/badge/HACS-Custom-orange.svg)](https://hacs.xyz/docs/faq/custom_repositories/)
 [![homeassistant_community](https://img.shields.io/badge/HA%20community-forum-brightgreen)](https://community.home-assistant.io/t/ios-dark-and-light-mode-with-easy-background-change/206215)
-[![Github Stars](https://img.shields.io/github/stars/basnijholt/lovelace-ios-themes)](https://github.com/basnijholt/lovelace-ios-themes)
+[![Github Stars](https://img.shields.io/github/stars/mchlnss/HA-iOS-Theme)](https://github.com/mchlnss/HA-iOS-Theme)
 
-> The iOS Theme by @basnijholt and modified from @kalkih's [Gist](https://gist.github.com/kalkih/fbe84b371ef7f992c3bd51b235e2c299)
+> **This is a fork** of [basnijholt/lovelace-ios-themes](https://github.com/basnijholt/lovelace-ios-themes) that aligns the design with Apple's Human Interface Guidelines (see [Apple design](#️-apple-design-human-interface-guidelines)). It is not affiliated with the original project and is **not** the `iOS Themes` entry of the HACS store; install it as a custom repository (see [Installation](#installation)).
+>
+> The iOS Theme by @basnijholt and modified from @kalkih's [Gist](https://gist.github.com/kalkih/fbe84b371ef7f992c3bd51b235e2c299). Licensed under the MIT license of the original project, see [LICENSE](LICENSE).
 
 A generalized version of [*iOS Dark Mode Theme*](https://github.com/basnijholt/lovelace-ios-dark-mode-theme)!
 This includes both **Dark and Light Mode** and 7 different HomeKit backgrounds.
@@ -69,7 +71,7 @@ The blur is the only part that costs rendering performance, and only on the devi
 
 ## **🖼️ Backgrounds: Remote vs Local**
 
-As of version **3.0.0**, we have introduced an alternative to Base64-encoded background images to boost performance.
+As of version **3.0.0** of the original project, it introduced an alternative to Base64-encoded background images to boost performance.
 
 By default, iOS Themes now use **remote background images** hosted on GitHub for faster caching and loading times. However, for users that prefer to host images locally on their Home Assistant setup (or in environments with poor internet connectivity), `-alternative` versions of the themes are available, which use locally hosted background images.
 
@@ -158,7 +160,7 @@ After placing the images in the `/config/www/ios-themes/` directory, reload your
 
 ## Screenshots
 
-Screenshots of [my](https://github.com/basnijholt) Home-Assistant instance, [see the config files here :octocat:](https://github.com/basnijholt/home-assistant-config/).
+Screenshots of the original project (they show the **previous design**, before the Apple HIG changes) from [the original author's](https://github.com/basnijholt) Home-Assistant instance, [see the config files here :octocat:](https://github.com/basnijholt/home-assistant-config/).
 
 Low quality `gif`, click [here](https://github.com/basnijholt/lovelace-ios-themes/raw/media/screenshots/overview.mp4) to see a `mp4` (or scroll down).
 
@@ -187,9 +189,12 @@ Low quality `gif`, click [here](https://github.com/basnijholt/lovelace-ios-theme
 1. Installation of the themes with HACS.
 
 * (If you do not have it yet) Install [HACS](https://hacs.xyz/docs/installation/manual).
-* Go to the HACS Community Store.
-* Click on the `THEMES` tab.
-* Search and install the `iOS Themes`.
+* Open HACS, click the three dots at the top right and choose **Custom repositories**.
+* Enter `https://github.com/mchlnss/HA-iOS-Theme` as repository and choose the category **Theme**.
+* Search for and install `iOS Themes - Dark Mode and Light Mode`.
+* Optional, for the extra effects of stage 2: install [card-mod](https://github.com/thomasloven/lovelace-card-mod) from the HACS category **Frontend**.
+
+   Note: searching for `iOS Themes` in the HACS store installs the original project, not this fork.
 
 2. Add the following code to your `configuration.yaml` file (reboot required).
 
